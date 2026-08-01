@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global University - Education Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --rmit-red: #e60028;
+            --rmit-dark-red: #b3001f;
+            --dark-bg: #0a0a0c;
+            --card-bg: #141419;
+            --text-light: #f4f4f6;
+            --text-muted: #a1a1aa;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top University Bar */
+        .university-topbar {
+            background-color: #000;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .topbar-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .topbar-links a:hover {
+            color: var(--rmit-red);
+        }
+
+        /* Navigation Header */
+        .app-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background: rgba(20, 20, 25, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--rmit-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: var(--rmit-red);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .brand-name {
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(230, 0, 40, 0.15);
+            color: var(--rmit-red);
+        }
+
+        .nav-tab.active {
+            background: var(--rmit-red);
+            color: #ffffff;
+        }
+
+        /* Hero Showcase Section */
+        .hero-banner {
+            padding: 80px 5% 60px;
+            background: linear-gradient(135deg, rgba(230, 0, 40, 0.15) 0%, rgba(10, 10, 12, 1) 70%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-tag {
+            background: rgba(230, 0, 40, 0.2);
+            color: var(--rmit-red);
+            border: 1px solid var(--rmit-red);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero-title span {
+            color: var(--rmit-red);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Search Bar Widget */
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 16px 20px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: var(--rmit-red);
+            color: #fff;
+            border: none;
+            padding: 0 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: var(--rmit-dark-red);
+        }
+
+        /* Main Content Grid */
+        .main-container {
+            padding: 60px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .program-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 28px 24px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .program-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--rmit-red);
+            box-shadow: 0 12px 30px rgba(230, 0, 40, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--rmit-red);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 5% 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .app-navbar { flex-direction: column; gap: 15px; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="university-topbar">
+        <span>Global Learning Portal &bull; Future Focused Education</span>
+        <div class="topbar-links">
+            <a href="login.html">Student Login</a>
+            <a href="menu.html">Portal Menu</a>
+        </div>
+    </div>
+
+    <!-- RMIT Style Navbar -->
+    <nav class="app-navbar">
+        <a href="index.html" class="brand-logo">
+            <div class="logo-badge">RMIT</div>
+            <div class="brand-name">UNIVERSITY</div>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-tab active">Home</a>
+            <a href="menu.html" class="nav-tab">Menu</a>
+            <a href="science.html" class="nav-tab">Science</a>
+            <a href="content.html" class="nav-tab">Content</a>
+            <a href="explore.html" class="nav-tab">Explore</a>
+            <a href="start-learning.html" class="nav-tab">Learn</a>
+            <a href="gklevel1.html" class="nav-tab">GK Quiz</a>
+            <a href="certificate.html" class="nav-tab">Certificate</a>
+        </div>
+    </nav>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <span class="hero-tag">Ready for what's next</span>
+            <h1 class="hero-title">Prepare For Your Future At One Of The Most <span>Future-Focused</span> Portals</h1>
+            <p class="hero-desc">
+                Gain hands-on skills, study cutting-edge web development, science innovation, and earn official verified certificates.
+            </p>
+            
+            <div class="search-box">
+                <input type="text" placeholder="What do you want to learn today? (e.g., Science, Web Dev, Quiz)">
+                <button onclick="window.location.href='explore.html'">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Hub Grid -->
+    <main class="main-container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Explore Learning Pathways</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Choose from our specialized educational modules</p>
+            </div>
+        </div>
+
+        <div class="program-grid">
+            <a href="science.html" class="program-card">
+                <div>
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">Science &amp; Space Lab</h3>
+                    <p class="card-desc">Interactive 3D space presentations, astronomy concepts, and DIY Mini RC Car projects.</p>
+                </div>
+                <div class="card-link">Explore Science Lab &rarr;</div>
+            </a>
+
+            <a href="start-learning.html" class="program-card">
+                <div>
+                    <div class="card-icon">💻</div>
+                    <h3 class="card-title">Web Development</h3>
+                    <p class="card-desc">Master HTML5, CSS3, JavaScript, and responsive website architecture step-by-step.</p>
+                </div>
+                <div class="card-link">Start Coding &rarr;</div>
+            </a>
+
+            <a href="gklevel1.html" class="program-card">
+                <div>
+                    <div class="card-icon">🧠</div>
+                    <h3 class="card-title">GK &amp; Skill Assessment</h3>
+                    <p class="card-desc">Test your knowledge with real-time interactive quiz modules and score evaluations.</p>
+                </div>
+                <div class="card-link">Take Quiz Test &rarr;</div>
+            </a>
+
+            <a href="certificate.html" class="program-card">
+                <div>
+                    <div class="card-icon">🎓</div>
+                    <h3 class="card-title">Official Certificate</h3>
+                    <p class="card-desc">Generate personalized completion certificates with custom dynamic name inputs.</p>
+                </div>
+                <div class="card-link">Get Certificate &rarr;</div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 RMIT Inspired Educational Portal. Designed for modern learning.
+    </footer>
+
+</body>
+          </html>
